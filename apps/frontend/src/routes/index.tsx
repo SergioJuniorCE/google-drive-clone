@@ -11,7 +11,37 @@ import {
   Lock,
   ExternalLink,
 } from "lucide-react";
+import { GoogleDrive } from "@/components/icons/google-drive-svg";
+import { Dropbox as DropboxIcon } from "@/components/icons/dropbox-svg";
+import { MicrosoftOneDrive } from "@/components/icons/one-drive-svg";
 import { Route as rootRoute } from "./__root";
+
+// Floating logo components as background decorations
+// Shows: Google Drive, Dropbox, Microsoft OneDrive
+const FloatingLogos = () => (
+  <div className="hidden md:block absolute inset-0 overflow-hidden pointer-events-none">
+    {/* Google Drive logo - top left */}
+    <div className="absolute top-12 left-16 animate-float-slow">
+      <div className="rounded-2xl border border-gray-200 bg-white/80 backdrop-blur-sm shadow-lg p-4">
+        <GoogleDrive className="w-24 h-24 rounded-2xl" />
+      </div>
+    </div>
+
+    {/* Dropbox logo - top right */}
+    <div className="absolute top-12 right-16 animate-float-medium">
+      <div className="rounded-2xl border border-gray-200 bg-white/80 backdrop-blur-sm shadow-lg p-4">
+        <DropboxIcon className="w-24 h-24 rounded-2xl" />
+      </div>
+    </div>
+
+    {/* Microsoft OneDrive logo - bottom left */}
+    <div className="absolute bottom-12 left-16 animate-float-slow">
+      <div className="rounded-2xl border border-gray-200 bg-white/80 backdrop-blur-sm shadow-lg p-4">
+        <MicrosoftOneDrive className="w-24 h-24 rounded-2xl" />
+      </div>
+    </div>
+  </div>
+);
 
 export const Route = createRoute({
   getParentRoute: () => rootRoute,
@@ -81,26 +111,24 @@ function Navbar() {
 
 function HeroSection() {
   return (
-    <section className="relative overflow-hidden px-4 pt-24 pb-24 sm:px-6 sm:pt-32 lg:px-8 flex items-center justify-center">
+    <section className="relative overflow-hidden px-4 pt-4 pb-16 sm:px-6 sm:pt-20 lg:px-8 flex items-center justify-center">
       <div className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:24px_24px]" />
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] rounded-full bg-primary/[0.02] blur-3xl" />
       </div>
-      <div className="flex flex-col items-center">
-        <div className="text-center flex flex-col items-center gap-0">
-          <div className="inline-flex items-center rounded-full border bg-muted px-4 py-1.5 text-xs font-medium">
-            ✨ Your files, anywhere, anytime
-          </div>
-          <h1 className="mt-8 text-4xl font-bold tracking-tight sm:text-6xl">
+      <FloatingLogos />
+      <div className="flex flex-col items-center w-full max-w-4xl">
+        <div className="text-center flex flex-col items-center">
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
             Store, share, and collaborate
             <br />
             <span className="text-primary">on your files</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
+          <p className="mt-4 max-w-xl text-base leading-6 text-muted-foreground md:text-lg">
             DriveClone brings all your files together in one place. Upload,
             organize, and share documents, photos, and videos with ease.
           </p>
-          <div className="mt-10 flex items-center justify-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/signup"
               className={buttonVariants({
@@ -124,8 +152,8 @@ function HeroSection() {
             </Link>
           </div>
         </div>
-        <div className="mt-20 max-w-5xl rounded-xl border bg-card p-2 shadow-2xl">
-          <div className="rounded-lg bg-muted/50 p-2">
+        <div className="mt-12 w-full max-w-3xl rounded-xl border bg-card p-3 shadow-2xl">
+          <div className="rounded-lg bg-muted/50 p-3">
             <div className="flex items-center gap-2 border-b pb-2 px-3">
               <div className="flex gap-1.5">
                 <div className="h-3 w-3 rounded-full bg-red-500" />
