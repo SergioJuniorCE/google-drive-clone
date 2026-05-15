@@ -3,13 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "portless": {
-    "name": "drive",
-    "script": "dev:app"
-  },
   "scripts": {
-    "dev": "portless",
-    "dev:app": "vite",
+    "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview --port 3000",
     "lint": "eslint ."
@@ -45,7 +40,6 @@
     "@vitejs/plugin-react": "^4.4.0",
     "autoprefixer": "^10.5.0",
     "eslint": "^9.39.4",
-    "portless": "^0.13.0",
     "postcss": "^8.4.31",
     "tailwindcss": "^4.3.0",
     "typescript": "^5.7.0",
