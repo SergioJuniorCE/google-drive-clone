@@ -1,22 +1,6 @@
 "use client";
-
-import {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  useCallback,
-  type ReactNode,
-} from "react";
-import { useRouter } from "next/navigation";
-import {
-  login as apiLogin,
-  register as apiRegister,
-  getMe,
-  setToken,
-  clearToken,
-  type User,
-} from "./api";
+import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
+import { login as apiLogin, register as apiRegister, getMe, setToken, clearToken, type User } from "./api";
 
 interface AuthContextType {
   user: User | null;
@@ -38,7 +22,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setLoading(false);
       return;
     }
-
     getMe()
       .then((res) => {
         if (res.success && res.data) {
@@ -61,16 +44,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const signup = useCallback(
-    async (name: string, email: string, password: string) => {
-      const res = await apiRegister(name, email, password);
-      if (res.success && res.data) {
-        setToken(res.data.token);
-        setUser(res.data.user);
-      }
-    },
-    []
-  );
+  const signup = useCallback(async (name: string, email: string, password: string) => {
+    const res = await apiRegister(name, email, password);
+    if (res.success && res.data) {
+      setToken(res.data.token);
+      setUser(res.data.user);
+    }
+  }, []);
 
   const logout = useCallback(() => {
     clearToken();

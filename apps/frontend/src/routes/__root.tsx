@@ -1,12 +1,17 @@
-"use client";
-
+import { createRootRoute, Outlet } from "@tanstack/react-router";
 import { ThemeProvider } from "next-themes";
 import { AuthProvider } from "@/lib/auth-context";
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export const Route = createRootRoute({
+  component: RootLayout,
+});
+
+function RootLayout() {
   return (
     <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
-      <AuthProvider>{children}</AuthProvider>
+      <AuthProvider>
+        <Outlet />
+      </AuthProvider>
     </ThemeProvider>
   );
 }

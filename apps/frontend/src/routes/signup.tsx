@@ -1,17 +1,28 @@
-"use client";
-
+import { createRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { HardDrive } from "lucide-react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth-context";
+import { Route as rootRoute } from "./__root";
 
-export default function SignupPage() {
-  const router = useRouter();
+export const Route = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/signup",
+  component: SignupPage,
+});
+
+function SignupPage() {
+  const navigate = useNavigate();
   const { signup } = useAuth();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -25,9 +36,11 @@ export default function SignupPage() {
     setLoading(true);
     try {
       await signup(name, email, password);
-      router.push("/drive");
+      navigate({ to: "/drive" });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to create account");
+      setError(
+        err instanceof Error ? err.message : "Failed to create account"
+      );
     } finally {
       setLoading(false);
     }
@@ -36,7 +49,10 @@ export default function SignupPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="flex h-16 items-center border-b px-6">
-        <Link href="/" className="flex items-center gap-2 font-semibold text-lg">
+        <Link
+          to="/"
+          className="flex items-center gap-2 font-semibold text-lg"
+        >
           <HardDrive className="h-5 w-5 text-primary" />
           DriveClone
         </Link>
@@ -45,7 +61,9 @@ export default function SignupPage() {
         <Card className="w-full max-w-sm">
           <CardHeader className="text-center">
             <CardTitle className="text-xl">Create an account</CardTitle>
-            <CardDescription>Get started with DriveClone</CardDescription>
+            <CardDescription>
+              Get started with DriveClone
+            </CardDescription>
           </CardHeader>
           <form onSubmit={handleSubmit}>
             <CardContent className="space-y-4">
@@ -86,14 +104,21 @@ export default function SignupPage() {
                   required
                 />
               </div>
-              <Button type="submit" className="w-full" disabled={loading}>
+              <Button
+                type="submit"
+                className="w-full"
+                disabled={loading}
+              >
                 {loading ? "Creating account..." : "Create account"}
               </Button>
             </CardContent>
           </form>
           <CardFooter className="justify-center text-sm text-muted-foreground">
             Already have an account?{" "}
-            <Link href="/login" className="ml-1 text-primary hover:underline font-medium">
+            <Link
+              to="/login"
+              className="ml-1 text-primary hover:underline font-medium"
+            >
               Sign in
             </Link>
           </CardFooter>

@@ -1,17 +1,28 @@
-"use client";
-
+import { createRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { HardDrive } from "lucide-react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth-context";
+import { Route as rootRoute } from "./__root";
 
-export default function LoginPage() {
-  const router = useRouter();
+export const Route = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/login",
+  component: LoginPage,
+});
+
+function LoginPage() {
+  const navigate = useNavigate();
   const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -24,9 +35,11 @@ export default function LoginPage() {
     setLoading(true);
     try {
       await login(email, password);
-      router.push("/drive");
+      navigate({ to: "/drive" });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to sign in");
+      setError(
+        err instanceof Error ? err.message : "Failed to sign in"
+      );
     } finally {
       setLoading(false);
     }
@@ -35,7 +48,10 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="flex h-16 items-center border-b px-6">
-        <Link href="/" className="flex items-center gap-2 font-semibold text-lg">
+        <Link
+          to="/"
+          className="flex items-center gap-2 font-semibold text-lg"
+        >
           <HardDrive className="h-5 w-5 text-primary" />
           DriveClone
         </Link>
@@ -67,7 +83,10 @@ export default function LoginPage() {
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <Label htmlFor="password">Password</Label>
-                  <Link href="#" className="text-xs text-muted-foreground hover:text-primary transition-colors">
+                  <Link
+                    to="/"
+                    className="text-xs text-muted-foreground hover:text-primary transition-colors"
+                  >
                     Forgot password?
                   </Link>
                 </div>
@@ -80,14 +99,21 @@ export default function LoginPage() {
                   required
                 />
               </div>
-              <Button type="submit" className="w-full" disabled={loading}>
+              <Button
+                type="submit"
+                className="w-full"
+                disabled={loading}
+              >
                 {loading ? "Signing in..." : "Sign in"}
               </Button>
             </CardContent>
           </form>
           <CardFooter className="justify-center text-sm text-muted-foreground">
             Don&apos;t have an account?{" "}
-            <Link href="/signup" className="ml-1 text-primary hover:underline font-medium">
+            <Link
+              to="/signup"
+              className="ml-1 text-primary hover:underline font-medium"
+            >
               Sign up
             </Link>
           </CardFooter>
