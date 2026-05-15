@@ -34,7 +34,7 @@ function LandingPage() {
 function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="flex h-16 w-full items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link to="/" className="flex items-center gap-2 font-semibold text-lg">
           <HardDrive className="h-6 w-6 text-primary" />
           DriveClone
@@ -86,8 +86,8 @@ function HeroSection() {
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:24px_24px]" />
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] rounded-full bg-primary/[0.02] blur-3xl" />
       </div>
-      <div className="mx-auto max-w-7xl">
-        <div className="mx-auto max-w-3xl text-center flex flex-col items-center gap-0">
+      <div className="flex flex-col items-center">
+        <div className="text-center flex flex-col items-center gap-0">
           <div className="inline-flex items-center rounded-full border bg-muted px-4 py-1.5 text-xs font-medium">
             ✨ Your files, anywhere, anytime
           </div>
@@ -124,7 +124,7 @@ function HeroSection() {
             </Link>
           </div>
         </div>
-        <div className="mx-auto mt-20 max-w-5xl rounded-xl border bg-card p-2 shadow-2xl">
+        <div className="mt-20 max-w-5xl rounded-xl border bg-card p-2 shadow-2xl">
           <div className="rounded-lg bg-muted/50 p-2">
             <div className="flex items-center gap-2 border-b pb-2 px-3">
               <div className="flex gap-1.5">
@@ -190,8 +190,8 @@ function FeaturesSection() {
       <div className="absolute inset-0 -z-10">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-primary/[0.02] blur-3xl" />
       </div>
-      <div className="mx-auto max-w-7xl">
-        <div className="mx-auto max-w-2xl text-center">
+      <div className="flex flex-col items-center">
+        <div className="text-center">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
             Everything you need
           </h2>
@@ -199,7 +199,7 @@ function FeaturesSection() {
             Powerful features to manage your digital life
           </p>
         </div>
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((feature) => (
             <Card
               key={feature.title}
@@ -232,8 +232,8 @@ function CTASection() {
       <div className="absolute inset-0 -z-10">
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] rounded-full bg-primary/[0.03] blur-3xl" />
       </div>
-      <div className="mx-auto max-w-7xl">
-        <div className="mx-auto max-w-2xl text-center">
+      <div className="flex flex-col items-center">
+        <div className="text-center">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
             Ready to get started?
           </h2>
@@ -271,7 +271,7 @@ function CTASection() {
 function Footer() {
   return (
     <footer className="border-t px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
+      <div className="flex w-full flex-col items-center justify-between gap-4 sm:flex-row">
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <HardDrive className="h-4 w-4" />
           DriveClone &copy; {new Date().getFullYear()}
